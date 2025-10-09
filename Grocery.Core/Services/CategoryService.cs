@@ -20,7 +20,7 @@ namespace Grocery.Core.Services
 
         public List<Category> GetAll()
         {
-            return GetAll();
+            return _categoryRepository.GetAll();
         }
     }
 }
