@@ -14,12 +14,17 @@ namespace Grocery.Core.Data.Repositories
         public ProductCategoryRepository()
         {
             productCategories = [
-              new ProductCategory(1, 3, 1),
-      new ProductCategory(2, 3, 2),
-      new ProductCategory(3, 2, 3),
-      new ProductCategory(4, 5, 4),
-      ];
+                new ProductCategory(1, 3, 1),
+                new ProductCategory(2, 3, 2),
+                new ProductCategory(3, 2, 3),
+                new ProductCategory(4, 5, 4),];
         }
+
+        public List<ProductCategory> ProductCategoryId(int id)
+        {
+            return productCategories.Where(pC => pC.Id == id).ToList();
+        }
+        
         public Models.ProductCategory Add(Models.ProductCategory item)
         {
             productCategories.Add(item);

@@ -20,6 +20,7 @@ namespace Grocery.App.ViewModels
         private string searchText = "";
         public ObservableCollection<ProductCategory> ProductCategories { get; set; } = [];
         public ObservableCollection<Product> AvailableProducts { get; set; } = [];
+        public ObservableCollection<Product> Products { get; set; } = [];
 
         [ObservableProperty]
         Category category;
@@ -30,8 +31,10 @@ namespace Grocery.App.ViewModels
         }
         partial void OnCategoryChanged(Category? oldValue, Category newValue) 
         {
+            if (newValue == null) return;
+
             ProductCategories.Clear();
-            List<ProductCategory> productCategoriesList = _productCategoryService.GetAllOnCategoryId(Category.Id);
+            List<ProductCategory> productCategoriesList = _productCategoryService.GetAllOnCategoryId(newValue.Id);
             foreach (var item in productCategoriesList)
             {
                 ProductCategories.Add(item);
@@ -49,7 +52,9 @@ namespace Grocery.App.ViewModels
         [RelayCommand]
         public void PerformSearch(string searchText) 
         {
+            this.searchText = searchText;
             PerformSearch(searchText);
+            GetAvailableProducts();
             return;
         }
     }
